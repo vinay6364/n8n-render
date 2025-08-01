@@ -1,0 +1,65 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "sendTo": "vshankar6062@gmail.com",
+        "subject": "n8n-reder",
+        "message": "just checking",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        288,
+        0
+      ],
+      "id": "5d68b07f-c6ca-4cec-8878-9478dd10e4ce",
+      "name": "Send a message",
+      "webhookId": "367d03d8-de49-416e-bfad-178df9f94df6",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "z4XJZ4iRril7M8S5",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 12
+            },
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "16a9423b-53e4-4d66-96d3-b357f133b14d",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0c06026fef2bd70e20fd6c7a28894364fb92b3a436b508c2775ad3ac71ebe135"
+  }
+}
